@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="World Time View - Live international clock dashboard with country search, pinned cities, day/night badges, and meeting time offset planner.">
+    <title>World Time View</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/flag-icons/6.11.0/css/flag-icons.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="light-mode">
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-globe" aria-hidden="true"></i>
+                <h1>World Time View</h1>
+            </div>
+            <div class="header-controls">
+                <div class="search-container">
+                    <input type="text" id="search" placeholder="Search countries or cities..." aria-label="Search countries or cities">
+                    <i class="fas fa-search" aria-hidden="true"></i>
+                </div>
+                <button id="format-toggle" class="control-btn" type="button">24h</button>
+                <button id="pinned-filter" class="control-btn" type="button">Pinned</button>
+                <button id="theme-toggle" type="button" aria-label="Toggle dark mode">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+        </header>
+
+        <section class="planner-bar" aria-label="Meeting time planner">
+            <label for="offset-slider">
+                <strong>Meeting Offset:</strong> <span id="offset-label">Live Time (0h)</span>
+            </label>
+            <input type="range" id="offset-slider" min="-12" max="12" step="1" value="0">
+            <button type="button" id="reset-offset" class="control-btn">Reset to Live</button>
+        </section>
+
+        <main>
+            <div class="timezone-grid" id="timezone-grid"></div>
+        </main>
+
+        <footer>
+            <p>&copy; <span id="current-year">2026</span> World Time View. Built by Royal Odi.</p>
+        </footer>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
